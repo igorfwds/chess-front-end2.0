@@ -1,0 +1,155 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#container {
+  width: 100%;
+  max-width: 560px;
+  padding: 40px 30px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+#logo {
+  margin-bottom: 10px;
+}
+
+#logo-peca {
+  font-size: 72px;
+  color: #f0d060;
+  text-shadow: 0 0 20px rgba(240, 208, 96, 0.4);
+}
+
+h1 {
+  font-size: 48px;
+  letter-spacing: 12px;
+  color: #f0d060;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#subtitle {
+  font-size: 16px;
+  color: #a0a0b0;
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+
+h2 {
+  font-size: 20px;
+  color: #f0d060;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#config-section,
+#regras-section {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 24px;
+  border: 1px solid #0f3460;
+}
+
+#form-jogadores {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo-jogador label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #c0c0d0;
+}
+
+.campo-jogador input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #0f3460;
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.campo-jogador input:focus {
+  outline: none;
+  border-color: #f0d060;
+}
+
+#erro-msg {
+  color: #e74c3c;
+  font-size: 14px;
+  text-align: center;
+  min-height: 20px;
+}
+
+#btn-iniciar {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: #f0d060;
+  color: #1a1a2e;
+  border: none;
+  border-radius: 8px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: background 0.3s, transform 0.15s;
+}
+
+#btn-iniciar:hover {
+  background: #f5dc7a;
+  transform: translateY(-2px);
+}
+
+#btn-iniciar:active {
+  transform: translateY(0);
+}
+
+#lista-regras {
+  list-style: none;
+  padding: 0;
+}
+
+#lista-regras li {
+  padding: 8px 0 8px 20px;
+  position: relative;
+  font-size: 14px;
+  color: #b0b0c0;
+  line-height: 1.5;
+}
+
+#lista-regras li::before {
+  content: "♟";
+  position: absolute;
+  left: 0;
+  color: #f0d060;
+}
+
+footer {
+  text-align: center;
+  color: #505070;
+  font-size: 13px;
+  padding-top: 10px;
+}
