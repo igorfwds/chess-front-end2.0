@@ -16,7 +16,7 @@ body {
 
 #container {
   width: 100%;
-  max-width: 560px;
+  max-width: 720px;
   padding: 40px 30px;
 }
 
@@ -152,4 +152,146 @@ footer {
   color: #505070;
   font-size: 13px;
   padding-top: 10px;
+}
+
+/* === RANKING / ULTIMAS PARTIDAS === */
+
+#ranking-section,
+#partidas-section {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 24px 30px;
+  margin-bottom: 24px;
+  border: 1px solid #0f3460;
+}
+
+.cabecalho-secao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cabecalho-secao h2 {
+  margin: 0;
+  text-align: left;
+}
+
+.btn-recarregar {
+  padding: 6px 12px;
+  border: 1px solid #f0d060;
+  border-radius: 6px;
+  background: transparent;
+  color: #f0d060;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-recarregar:hover {
+  background: #f0d060;
+  color: #1a1a2e;
+}
+
+.vazio-msg {
+  color: #808090;
+  font-style: italic;
+  font-size: 13px;
+  text-align: center;
+}
+
+.erro-fetch {
+  color: #e74c3c;
+  font-size: 13px;
+  text-align: center;
+}
+
+.tabela-ranking {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-ranking th,
+.tabela-ranking td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #0f3460;
+  font-size: 13px;
+  text-align: left;
+}
+
+.tabela-ranking th {
+  color: #f0d060;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tabela-ranking td:first-child {
+  color: #808090;
+  width: 32px;
+}
+
+.tabela-ranking tbody tr:nth-child(1) td:nth-child(2) {
+  color: #f0d060;
+  font-weight: bold;
+}
+
+.lista-partidas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: partida;
+}
+
+.lista-partidas li {
+  counter-increment: partida;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  padding: 10px 0 10px 32px;
+  border-bottom: 1px solid #0f3460;
+  position: relative;
+}
+
+.lista-partidas li::before {
+  content: counter(partida);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 24px;
+  text-align: right;
+  color: #808090;
+  font-size: 12px;
+}
+
+.lista-partidas li:last-child {
+  border-bottom: none;
+}
+
+.partida-jogadores {
+  font-size: 14px;
+  color: #e0e0e0;
+}
+
+.partida-jogadores em {
+  font-style: normal;
+  color: #808090;
+  font-size: 12px;
+}
+
+.partida-resultado {
+  font-size: 13px;
+  font-weight: bold;
+  text-align: right;
+}
+
+.partida-resultado.res-xequemate { color: #f0d060; }
+.partida-resultado.res-empate    { color: #a0a0b0; }
+
+.partida-meta {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: #707080;
 }

@@ -9,6 +9,9 @@ Evolucao do jogo de xadrez entregue na AV1. Mudancas obrigatorias:
 - **Toda a logica do xadrez (regras, validacao, xeque, xeque-mate, empate,
   pontuacao e troca de turno) roda no backend.** O frontend so envia cliques
   e renderiza o estado serializado que o servidor manda.
+- **Persistencia em SQLite** (modulo nativo `node:sqlite`): cada partida
+  finalizada e gravada e os jogadores acumulam estatisticas
+  (vitorias / empates / derrotas). O lobby mostra ranking e ultimas partidas.
 
 ## Estrutura
 
@@ -17,12 +20,14 @@ jogo_av2/
 ├── README.md
 ├── backend/
 │   ├── package.json
-│   ├── server.js   -> Express + WebSocket, gerencia salas
-│   └── jogo.js     -> Classes Peca, Tabuleiro, Jogador, Jogo (logica pura)
+│   ├── server.js   -> Express + WebSocket, gerencia salas, expoe /api/*
+│   ├── jogo.js     -> Classes Peca, Tabuleiro, Jogador, Jogo (logica pura)
+│   ├── db.js       -> Camada SQLite (schema, ranking, registro de partidas)
+│   └── xadrez.db   -> Arquivo SQLite (criado na 1a execucao, fora do git)
 └── frontend/
     ├── index.html  -> Lobby (so estrutura, sem JS embutido)
     ├── index.css
-    ├── index.jsx   -> Componente Lobby (React)
+    ├── index.jsx   -> Componente Lobby + Ranking + UltimasPartidas (React)
     ├── jogo.html   -> Tela do jogo (so estrutura)
     ├── jogo.css
     └── jogo.jsx    -> Componentes da partida (React)
@@ -30,7 +35,7 @@ jogo_av2/
 
 ## Pre-requisitos
 
-- **Node.js 18+**
+- **Node.js 22+** (o backend usa `node:sqlite`, nativo no Node 22+)
 - Navegador moderno em cada maquina
 - Os dois computadores na **mesma rede** (Wi-Fi/LAN ou hotspot)
 
@@ -205,6 +210,47 @@ qual peca seu oponente esta segurando.
 
 ---
 
+## REST (alimenta o lobby)
+
+| Metodo | Rota             | O que faz                                                    |
+|--------|------------------|--------------------------------------------------------------|
+| GET    | `/api/ranking`   | Top 10 jogadores por vitorias (depois empates/derrotas/nome) |
+| GET    | `/api/partidas`  | Ultimas 10 partidas finalizadas com vencedor e total de jogadas |
+
+Os dois endpoints leem direto do SQLite (`backend/xadrez.db`).
+
+## Banco (SQLite)
+
+Tabelas criadas automaticamente em `backend/xadrez.db` na primeira execucao:
+
+```sql
+CREATE TABLE jogador (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome      TEXT    NOT NULL UNIQUE,
+  vitorias  INTEGER NOT NULL DEFAULT 0,
+  empates   INTEGER NOT NULL DEFAULT 0,
+  derrotas  INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE partida (
+  id                INTEGER PRIMARY KEY AUTOINCREMENT,
+  sala              TEXT    NOT NULL,
+  jogador_branca_id INTEGER NOT NULL REFERENCES jogador(id),
+  jogador_preta_id  INTEGER NOT NULL REFERENCES jogador(id),
+  vencedor_id       INTEGER          REFERENCES jogador(id),
+  resultado         TEXT    NOT NULL CHECK (resultado IN ('xequemate','empate')),
+  total_jogadas     INTEGER NOT NULL,
+  iniciada_em       TEXT    NOT NULL,
+  terminada_em      TEXT    NOT NULL
+);
+```
+
+A linha de `partida` so e criada quando uma partida termina por
+**xequemate** ou **empate**. Partidas abandonadas (alguem fechou o navegador)
+nao sao persistidas.
+
+---
+
 ## O que mudou em relacao a AV1
 
 | Aspecto            | AV1                              | AV2                                          |
@@ -215,3 +261,4 @@ qual peca seu oponente esta segurando.
 | Troca de turno     | Cliente alterna localmente       | Servidor controla                            |
 | Pontuacao          | Estado do navegador              | Mantida pelo servidor                        |
 | Multiplayer        | Mesma maquina (alternancia)      | Maquinas diferentes via WebSocket            |
+| Persistencia       | Nao tinha                        | SQLite (`node:sqlite`); ranking + historico  |
