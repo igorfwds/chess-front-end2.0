@@ -20,10 +20,12 @@ jogo_av2/
 │   ├── server.js   -> Express + WebSocket, gerencia salas
 │   └── jogo.js     -> Classes Peca, Tabuleiro, Jogador, Jogo (logica pura)
 └── frontend/
-    ├── index.html  -> Lobby (nome + codigo da sala)
+    ├── index.html  -> Lobby (so estrutura, sem JS embutido)
     ├── index.css
-    ├── jogo.html   -> Tela do jogo (conecta no WS e renderiza o estado)
-    └── jogo.css
+    ├── index.jsx   -> Componente Lobby (React)
+    ├── jogo.html   -> Tela do jogo (so estrutura)
+    ├── jogo.css
+    └── jogo.jsx    -> Componentes da partida (React)
 ```
 
 ## Pre-requisitos
